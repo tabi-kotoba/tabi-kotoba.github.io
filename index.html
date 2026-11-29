@@ -31,6 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Goth
 .stamp{border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:1px 12px;font:500 13px Jost,sans-serif;backdrop-filter:blur(4px);background:rgba(255,255,255,.12)}
 h2{font:800 24px/1.3 "Shippori Mincho B1",serif;margin:0}
 .kick{font-size:20px;color:var(--rose);display:block;margin-bottom:2px}
+.pay{text-align:center}.pay .pr{font:700 40px "Zen Kaku Gothic New",sans-serif;margin:14px 0 4px}.pay ul{text-align:left;margin:18px auto;padding-left:1.2em;max-width:22em;font-size:15px;line-height:1.9}.pay .card{text-align:left}.pay .card .pr,.pay .card>.lead{text-align:center}.trial{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blush);border-radius:14px;padding:10px 14px;margin:12px 0 0;font-size:14px}.trial button{border:0;background:none;font:700 14px "Zen Kaku Gothic New",sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer;padding:6px}
 .lead{color:var(--mute);font-size:14px;margin:6px 0 0}
 .rg{font-size:13px;color:var(--mute);margin:14px 0 8px}
 .sec{margin-top:34px}
@@ -612,15 +613,37 @@ function vQuiz(){
   }
   $("app").innerHTML=h+`</div>`
 }
+const BUY_URL="";const PRICE="980円";const UH="1f6985ab";const TRIAL_DAYS=7;
+function fnv(t){let h=0x811c9dc5;for(const b of new TextEncoder().encode(t)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")}
+let PAY={t0:0,ok:false};try{PAY=Object.assign(PAY,JSON.parse(localStorage.getItem("tabi_pay")||"{}"))}catch(e){}
+const savePay=()=>{try{localStorage.setItem("tabi_pay",JSON.stringify(PAY))}catch(e){}};
+if(!PAY.t0){PAY.t0=Date.now();savePay()}
+function tryCode(c){c=String(c||"").trim().toUpperCase().replace(/\s/g,"");if(c&&fnv(c)===UH){PAY.ok=true;savePay();return true}return false}
+(function(){try{const u=new URL(location.href),k=u.searchParams.get("k");if(k){if(tryCode(k))setTimeout(()=>toast("ご購入ありがとうございます"),400);u.searchParams.delete("k");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}})();
+const daysLeft=()=>Math.max(0,Math.ceil((PAY.t0+TRIAL_DAYS*864e5-Date.now())/864e5));
+const paid=()=>PAY.ok||!!S.tour;
+const locked=()=>!paid()&&daysLeft()<=0;
+function buy(){if(BUY_URL)location.href=BUY_URL;else toast("お支払いページは準備中です")}
+function vPay(){
+  $("app").innerHTML=`<div class="sec pay"><h2><span class="kick it">Thank you for trying</span>無料体験期間が​終わりました</h2><p class="lead">続けて​使うには、​アプリを​ご購入ください。</p>
+  <div class="card"><div class="pr">${PRICE}</div><p class="lead">買い切り・​追加料金なし</p>
+  <ul><li>20か国・​目的別の​フレーズ</li><li>10の​現地語と​ネイティブ音声</li><li>自己紹介・​お気に入り・​クイズ</li><li>オフラインでも​使える</li></ul>
+  <button class="btn wide" data-act="buy" style="margin-top:6px">購入する</button></div>
+  <div class="card"><label class="f" for="ucode" style="margin-top:0">購入済みの方</label><p class="lead" style="margin:0 0 10px;text-align:left">お支払い後に​表示された​コードを​入れてください。</p><input type="text" id="ucode" autocomplete="off" autocapitalize="characters" placeholder="TABI-XXXXXX"><button class="btn ghost wide" data-act="ucode" style="margin-top:12px">コードで​ひらく</button></div></div>`;
+}
 function render(){
   if(tab==="agency"){$("tabs").hidden=true;vAgency();return}
+  if(locked()){$("tabs").hidden=true;vPay();return}
   const has=ok();$("tabs").hidden=!has;if(!has)tab="setup";
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));
   ({text:vText,fav:vFav,intro:vIntro,quiz:vQuiz,setup:vSetup})[tab]();
+  if(!paid()&&has){const d=document.createElement("div");d.className="trial";d.innerHTML=`<span>無料体験 ​あと${daysLeft()}日</span><button data-act="buy">${PRICE}で​購入</button>`;$("app").prepend(d)}
 }
 function readForm(){S.name=$("fn").value;S.town=$("ft").value;S.job=$("fj").value;S.club=$("fc")?$("fc").value:S.club}
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.act==="buy"){buy();return}
+  if(b.dataset.act==="ucode"){if(tryCode($("ucode").value)){toast("ご購入ありがとうございます");tab="text";render();scrollTo(0,0)}else toast("コードが​ちがうようです");return}
   if(b.dataset.tab){if(tab==="setup"&&$("fn"))readForm(),save();tab=b.dataset.tab;if(tab==="quiz")Q=null;render();scrollTo(0,0);return}
   if(b.dataset.say){const s=SAY[+b.dataset.say];if(s)speak(s[0],s[1]);return}
   if(b.dataset.shi!==undefined&&SH){SHI=+b.dataset.shi;drawShow();return}
