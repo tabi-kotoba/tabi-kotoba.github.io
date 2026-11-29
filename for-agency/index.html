@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅行会社向け ツアー専用英会話</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Shippori+Mincho+B1:wght@600;800&family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 旅行会社の担当者に向けた、落ち着いて信頼できる提案。アプリと同じ旅雑誌の上品さを保つ。
+   IDEA: ツアーのパンフレット。表紙の写真、見開きの説明、最後に申込欄。
+   PICTURE: 旅先の写真の上に見出し、そのあと実際のスマホ画面と配布用カード。
+   COLOUR and TYPE: 白・インクの黒・ブラッシュピンク・ローズ。見出しは Shippori Mincho、飾りは Cormorant のイタリック。
+   LAYOUT: 全幅の写真の表紙 → 悩み → 3つの特長 → 導入の流れ → 画面 → 中身 → 使い方 → 料金 → よくある質問 → お問い合わせ。 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131212);--ink:light-dark(#171515,#f2ece9);--mute:light-dark(#6f6866,#aaa29f);--blush:light-dark(#f7e9e6,#2a2221);--rose:light-dark(#b4545a,#ec9e9a);--line:light-dark(#ece5e3,#2e2b2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;color:var(--rose)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:"Shippori Mincho B1",serif;font-weight:800;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.3}
+h3{font-size:20px;line-height:1.4}
+.kick{display:block;font-size:22px;margin-bottom:6px}
+.lead{color:var(--mute);max-width:42em;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,20px)}
+nav.top b{font-family:"Shippori Mincho B1",serif;font-size:17px;line-height:1.3}
+nav.top .btn{white-space:nowrap;flex:none}
+@media(max-width:420px){nav.top b .it{display:none}}
+nav.top .links{display:flex;gap:18px;font-size:14px;overflow-x:auto}
+nav.top .links a{text-decoration:none;white-space:nowrap;color:var(--mute)}
+@media(max-width:700px){nav.top .links{display:none}}
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:#6e5450 url(img/hero.jpg) center 35%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,10,.05) 20%,rgba(20,12,10,.72))}
+.hero .in{position:relative;width:100%;padding:0 max(5vw,20px) clamp(36px,6vw,72px)}
+.hero .it{color:#fff;font-size:26px}
+.hero h1{font-size:clamp(32px,5.6vw,58px);line-height:1.2;margin-top:6px;max-width:15em}
+.hero p{max-width:34em;opacity:.92;margin:16px 0 0}
+.hero .btn{background:#fff;color:#171515;border-color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:30px}
+.pain{background:var(--blush);border-radius:20px;padding:22px}
+.pain b{display:block;font-family:"Shippori Mincho B1",serif;font-size:18px;line-height:1.5}
+.pain span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px;margin-top:40px}
+.feat .no{font:italic 500 40px/1 "Cormorant Garamond",serif;color:var(--rose)}
+.feat h3{margin-top:10px}
+.feat p{color:var(--mute);margin:8px 0 0}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:34px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 16px Jost,sans-serif}
+.steps li b{display:block}
+.steps li span{color:var(--mute);font-size:14px}
+.box{border:1px solid var(--line);border-radius:24px;padding:24px}
+.box .tag{font-size:13px;font-weight:700;color:var(--rose)}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px;align-items:start}
+@media(max-width:760px){.screens{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.screens figure:last-child{grid-column:1/-1;max-width:340px;justify-self:center}}
+figure{margin:0}
+.phone{border-radius:30px;overflow:hidden;border:8px solid #1b1919;background:#fff;box-shadow:0 18px 40px -20px rgba(0,0,0,.35)}
+.phone img,.cardimg img{display:block;width:100%;height:auto}
+.cardimg{border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(0,0,0,.3);border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;margin-top:30px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.nums{display:flex;flex-wrap:wrap;gap:30px;margin-top:26px}
+.nums div{font-size:14px;color:var(--mute)}
+.nums b{display:block;font:500 clamp(36px,6vw,52px)/1 Jost,sans-serif;color:var(--ink)}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:30px}
+.use{border-top:2px solid var(--ink);padding-top:14px}
+.use p{color:var(--mute);margin:6px 0 0;font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:30px}
+.plan{border:1px solid var(--line);border-radius:24px;padding:26px}
+.plan.main{background:var(--blush);border-color:transparent}
+.plan .price{font-family:"Shippori Mincho B1",serif;font-size:24px;font-weight:800;margin:10px 0 4px}
+.plan ul{margin:12px 0 0;padding-left:1.2em;color:var(--mute);font-size:15px}
+details.faq{border-bottom:1px solid var(--line)}
+details.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--rose);font-size:22px;line-height:1}
+details.faq[open] summary::after{content:"−"}
+details.faq p{margin:0 0 18px;color:var(--mute)}
+.cta{background:#171515;color:#f2ece9;text-align:center}
+.cta .lead{color:#c9c1be;margin-inline:auto}
+.cta .btn{background:#fff;color:#171515;border-color:#fff}
+.cta .btn.ghost{background:transparent;color:#fff}
+.cta .bar{justify-content:center}
+.mail{font:500 18px Jost,sans-serif;margin-top:18px;overflow-wrap:anywhere}
+footer{padding:28px max(5vw,20px);font-size:13px;color:var(--mute);text-align:center}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(prefers-reduced-motion:no-preference){.phone,.cardimg{transition:transform .4s}.phone:hover,.cardimg:hover{transform:translateY(-4px)}}
+
+/* 日本語の改行を文節で */
+body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+.lc,#sbig,.en,code,.url,.mail{word-break:normal}
+</style>
+</head>
+<body>
+<nav class="top"><div class="in"><b>わたしの​旅英会話 <span class="it" style="font-size:16px">for agencies</span></b><div class="links"><a href="#features">特長</a><a href="#flow">導入の流れ</a><a href="#contents">内容</a><a href="#plans">料金</a><a href="#faq">よく​ある​質問</a></div><a class="btn" style="min-height:42px;padding:8px 18px;font-size:14px" href="#contact">お問い合わせ</a></div></nav>
+
+<header class="hero"><div class="in">
+  <span class="it">For travel agencies</span>
+  <h1>お客様の​行き先に​合わせた​英会話テキストを、QRコード1枚で。</h1>
+  <p>ツアーの​行き先と​内容を​選ぶだけで、​その​ツアー専用の​英会話テキストが​できあがります。​参加特典と​して​配れて、​お客様は​スマホで​読み取るだけ。​アプリの​インストールは​不要です。</p>
+  <div class="bar"><a class="btn" href="#contact">無料で​試してみる</a><a class="btn ghost" href="../#tour-317ce382b5e383b3e38397e383abe69785e8a18c7ce38391e383aae381a8e383ade383b3e38389e383b32038e697a5e996937c66722e756b7c666f6f642e73686f702e73696768742e7472" target="_blank" rel="noopener">お客様の​画面を​見る</a></div>
+</div></header>
+
+<section class="band"><div class="in">
+  <h2><span class="kick it">Issues</span>こんな​お声は​ありませんか</h2>
+  <div class="pains">
+    <div class="pain"><b>「英語が​話せないのが​不安で」</b><span>海外ツアーを​ためらう​お客様、​出発前に​不安を​口に​される​お客様。</span></div>
+    <div class="pain"><b>「会話集は​あるけれど、​行き先に​合わない」</b><span>どの​ツアーにも​同じ​会話集では、​お客様が​本当に​使う​場面が​見つけに​くい。</span></div>
+    <div class="pain"><b>「翻訳機の​貸し出しは​手間が​かかる」</b><span>機器の​準備、​回収、​充電、​通信の​管理。​台数にも​限りが​あります。</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="features" style="background:var(--blush)"><div class="in">
+  <h2><span class="kick it">Features</span>ツアーごとに、​専用の​1冊を</h2>
+  <p class="lead">行き先と​場面の​組み合わせで、​テキストの​中身が​変わります。​パリで​ワインと​買い物の​ツアーと、​バリ島で​スパの​ツアーでは、​まったく​別の​テキストに​なります。</p>
+  <div class="feats">
+    <div class="feat"><div class="no">01</div><h3>行き先と​場面で​自動で​組み立て</h3><p>日本人に​人気の​20か​国と​14の​場面から​選ぶだけ。​ツアーで​使う​会話の​例と​フレーズ、​その​国の​あいさつと​マナーの​ひと言が、​1冊に​まとまります。</p></div>
+    <div class="feat"><div class="no">02</div><h3>QRコードを​読み取るだけ</h3><p>お客様は​アプリを​入れたり、​会員登録を​したりする​必要は​ありません。​表紙には​貴社名と​ツアー名が​入ります。</p></div>
+    <div class="feat"><div class="no">03</div><h3>旅先で​そのまま​使える</h3><p>文を​タップすると​画面​いっぱいに​大きく​表示され、​店員さんに​そのまま​見せられます。​音声つき。​ホーム画面に​追加すれば、​ネットが​ない​場所でも​開けます。</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="flow"><div class="in">
+  <h2><span class="kick it">How it works</span>導入の流れ</h2>
+  <div class="steps">
+    <div class="box"><span class="tag">旅行会社さま　3ステップ</span><ol>
+      <li><div><b>ツアーの​行き先と​場面を​選ぶ</b><span>会社名と​ツアー名も​入れます。</span></div></li>
+      <li><div><b>リンクとQRコードが​できる</b><span>配布用の​カードも​その​場で​できあがります。</span></div></li>
+      <li><div><b>案内に​載せて​配る</b><span>旅の​しおり、​出発前の​メール、​説明会の​資料などに。</span></div></li>
+    </ol></div>
+    <div class="box"><span class="tag">お客様　2ステップ</span><ol>
+      <li><div><b>スマホでQRコードを​読み取る</b><span>ツアー専用の​テキストが​すぐに​開きます。</span></div></li>
+      <li><div><b>お名前を​入れて​使う</b><span>予約の​文や​自己紹介に、​ご自身の​お名前が​入ります。</span></div></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--blush)"><div class="in">
+  <h2><span class="kick it">Screens</span>お客様の​スマホには、​こう​表示されます</h2>
+  <div class="screens">
+    <figure><div class="phone"><img src="img/s-cover.jpg" alt="表紙に​旅行会社名と​ツアー名が​入った、​ツアー専用テキストの​画面" loading="lazy"></div><figcaption>表紙に​貴社名と​ツアー名</figcaption></figure>
+    <figure><div class="phone"><img src="img/s-show.jpg" alt="英文が​画面​いっぱいに​大きく​表示された、​見せる​モードの​画面" loading="lazy"></div><figcaption>大きく​表示して、​相手に​見せる</figcaption></figure>
+    <figure><div class="cardimg"><img src="img/s-card.jpg" alt="ツアー名とQRコードが​入った​配布用カード" loading="lazy"></div><figcaption>そのまま​配れる​配布用カード</figcaption></figure>
+  </div>
+  <p class="note">画面の​会社名・ツアー名は​サンプルです。</p>
+</div></section>
+
+<section class="band" id="contents"><div class="in">
+  <h2><span class="kick it">Contents</span>収録している​内容</h2>
+  <div class="nums"><div><b>20</b>か国</div><div><b>14</b>の場面</div><div><b>183</b>のフレーズ</div><div><b>296</b>の英語音声</div></div>
+  <div class="cols">
+    <div><h3>行き先</h3><div class="chips"><span>韓国</span><span>台湾</span><span>中国</span><span>香港</span><span>タイ</span><span>ベトナム</span><span>シンガポール</span><span>フィリピン</span><span>インドネシア​（バリ島）</span><span>マレーシア</span><span>アメリカ</span><span>ハワイ</span><span>グアム</span><span>オーストラリア</span><span>カナダ</span><span>フランス</span><span>イタリア</span><span>スペイン</span><span>ドイツ</span><span>イギリス</span></div></div>
+    <div><h3>場面</h3><div class="chips"><span>空港・移動</span><span>ホテル</span><span>レストラン・カフェ</span><span>バー・ワイン</span><span>買い物</span><span>市場・値段交渉</span><span>観光</span><span>スパ・ネイル・美容</span><span>両替・お金</span><span>スマホ・通信</span><span>郵便・配送</span><span>国際交流</span><span>お宅訪問・食事会</span><span>トラブル・体調</span></div></div>
+  </div>
+  <p class="lead">どの​場面にも、​会話の​例、​使える​フレーズ、​言いかえ練習が​入っています。​ほかに、​英語での​自己紹介を​お客様ごとに​自動で​つくる​機能、​日本を​紹介する​ひと言、​復習クイズも​あります。</p>
+</div></section>
+
+<section class="band" style="background:var(--blush)"><div class="in">
+  <h2><span class="kick it">Use cases</span>こんな​使い方が​できます</h2>
+  <div class="uses">
+    <div class="use"><h3>ツアーの​参加特典に</h3><p>申込の​お礼や​旅の​しおりにQRコードを​載せて、​出発前から​旅を​楽しみに​待っていただけます。</p></div>
+    <div class="use"><h3>出発前の​説明会に</h3><p>説明会で​その​場で​読み取っていただき、​よく​使う​フレーズを​一緒に​確認できます。</p></div>
+    <div class="use"><h3>交流団・視察団に</h3><p>「国際交流」​「お宅訪問・食事会」の​場面と、​英語の​自己紹介づくりで、​現地の​方との​交流を​後押しします。</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="plans"><div class="in">
+  <h2><span class="kick it">Plans</span>料金プラン</h2>
+  <p class="lead">まずは​1ツアー分を​無料で​お試しいただけます。</p>
+  <div class="plans">
+    <div class="plan"><h3>お試し</h3><div class="price">無料</div><span class="lead" style="margin:0">1ツアー分</span><ul><li>ツアー専用リンクとQRコード</li><li>配布用カード</li><li>全20か​国・14場面から​選べます</li></ul></div>
+    <div class="plan main"><h3>年間ライセンス</h3><div class="price">お見積り</div><span class="lead" style="margin:0">ツアー数・​ご利用規模に​応じて</span><ul><li>ツアー専用リンクを​何本でも</li><li>表紙に​貴社名・ツアー名</li><li>内容の​追加・更新を​随時​反映</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="background:var(--blush)"><div class="in" style="max-width:820px">
+  <h2><span class="kick it">FAQ</span>よく​ある​質問</h2>
+  <div style="margin-top:20px">
+    <details class="faq"><summary>翻訳アプリとは​何が​違いますか？</summary><p>翻訳アプリは、​その​場で​言葉を​置きかえる​道具です。​この​テキストは、​ツアーで​出会う​場面の​フレーズを​出発前から​練習でき、​旅先では​お客様ご自身の​言葉で​話せるように​する​道具です。​ネットが​ない​場所でも​使えます。</p></details>
+    <details class="faq"><summary>お客様の​個人情報は​集めますか？</summary><p>集めません。​お客様が​入力した​お名前などは、​お客様の​スマホの​中にだけ​保存され、​私たちの​サーバーには​送られません。</p></details>
+    <details class="faq"><summary>お客様は​アプリの​インストールが​必要ですか？</summary><p>必要ありません。QRコードを​読み取ると、​スマホの​ブラウザで​そのまま​開きます。​ホーム画面に​追加すると、​アプリのように​使え、​ネットが​ない​場所でも​開けます。</p></details>
+    <details class="faq"><summary>音声は​どのような​ものですか？</summary><p>AIで​作成した​自然な​英語音声です。​会話の​例では、​お客様側と​相手側で​声を​分けています。</p></details>
+    <details class="faq"><summary>ツアーの​内容に​合わせて、​場面を​追加できますか？</summary><p>リンクを​作る​ときに、​14の​場面から​自由に​選べます。​お客様も​あとから​場面を​追加できます。</p></details>
+  </div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="in">
+  <h2 style="color:#fff"><span class="kick it" style="color:#ec9e9a">Contact</span>まずは​1ツアー分を、​無料で​お試しください</h2>
+  <p class="lead">お試しの​お申し込み、​資料の​ご請求、​お見積りの​ご相談は、​メールで​お気軽に​どうぞ。</p>
+  <div class="mail">studypartnerforkids@gmail.com</div>
+  <div class="bar"><a class="btn" href="mailto:studypartnerforkids@gmail.com?subject=%E3%83%84%E3%82%A2%E3%83%BC%E5%B0%82%E7%94%A8%E8%8B%B1%E4%BC%9A%E8%A9%B1%E3%81%AE%E3%81%8A%E8%A9%A6%E3%81%97">メールで​問い合わせる</a><a class="btn ghost" href="../#tour-317ce382b5e383b3e38397e383abe69785e8a18c7ce38391e383aae381a8e383ade383b3e38389e383b32038e697a5e996937c66722e756b7c666f6f642e73686f702e73696768742e7472" target="_blank" rel="noopener">お客様の​画面を​見る</a></div>
+</div></section>
+
+<footer>運営：mamoru</footer>
+</body>
+</html>
