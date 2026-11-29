@@ -137,7 +137,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 <body>
 <div class="wrap" id="app"></div>
 <nav class="tabs" id="tabs" hidden>
-  <button data-tab="text" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>テキスト</button>
+  <button data-tab="text" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>フレーズ</button>
   <button data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>お気に入り</button>
   <button data-tab="intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>自己紹介</button>
   <button data-tab="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>練習</button>
@@ -545,7 +545,7 @@ function vText(){
   const loc=dests().map(d=>`<div class="sub">${d.n}のことば</div>${d.l.map(x=>R(x[0],x[1]+"　"+x[2],d.lang)).join("")}<div class="tip">${d.tip}</div>`).join("");
   const phr=p=>p.map(x=>R(fill(x[0]),fill(x[1]))).join("");
   const chap=(i,c,inner,cnt,open)=>`<details class="ch"${open?" open":""}><summary><span class="no">No.${i}</span><span><b>${c}</b><span class="c">${cnt}</span></span><span class="ar">›</span></summary><div class="body">${inner}</div></details>`;
-  let h=cover()+(S.name.trim()?"":`<div class="tbox"><span class="lead" style="margin:0">お名前​（ローマ字）を​入れると、​ホテルの​予約の​文や​自己紹介に、​あなたの​名前が​入ります。</span><div class="bar"><button class="btn ghost" data-tab="setup">名前を​入れる</button></div></div>`)+`<div class="sec"><h2><span class="kick it">Phrasebook</span>テキスト</h2><p class="lead">文を​タップすると​大きく​表示されて、​そのまま​相手に​見せられます。​英語が​通じに​くい国では、​大事な​文に​現地の​ことばも​ついています。▶で発音、☆で​お気に入りに​入ります。</p>`;
+  let h=cover()+(S.name.trim()?"":`<div class="tbox"><span class="lead" style="margin:0">お名前​（ローマ字）を​入れると、​ホテルの​予約の​文や​自己紹介に、​あなたの​名前が​入ります。</span><div class="bar"><button class="btn ghost" data-tab="setup">名前を​入れる</button></div></div>`)+`<div class="sec"><h2><span class="kick it">Phrasebook</span>場面別フレーズ</h2><p class="lead">文を​タップすると​大きく​表示されて、​そのまま​相手に​見せられます。​英語が​通じに​くい国では、​現地の​ことばも​ついています。▶で発音、☆で​お気に入りに​入ります。</p>`;
   h+=chap(1,BASIC.n,`<div class="sub">英語の基本</div>${phr(BASIC.p)}${loc}`,`${BASIC.p.length}フレーズ＋現地の​ことば`,true);
   purs().forEach((p,k)=>{
     const dl=`<div class="sub">会話の例</div><div class="dlg">${p.d.map(x=>R(fill(x[1]),fill(x[2]),"en-GB",x[0]==="me"?"あなた":x[0],x[0]==="me"?"me":"")).join("")}</div>`;
