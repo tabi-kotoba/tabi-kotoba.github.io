@@ -619,7 +619,7 @@ let PAY={t0:0,ok:false};try{PAY=Object.assign(PAY,JSON.parse(localStorage.getIte
 const savePay=()=>{try{localStorage.setItem("tabi_pay",JSON.stringify(PAY))}catch(e){}};
 if(!PAY.t0){PAY.t0=Date.now();savePay()}
 function tryCode(c){c=String(c||"").trim().toUpperCase().replace(/\s/g,"");if(c&&fnv(c)===UH){PAY.ok=true;savePay();return true}return false}
-(function(){try{const u=new URL(location.href),k=u.searchParams.get("k");if(k){if(tryCode(k))setTimeout(()=>toast("ご購入ありがとうございます"),400);u.searchParams.delete("k");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}})();
+(function(){try{const u=new URL(location.href),k=u.searchParams.get("k");if(k){if(tryCode(k))setTimeout(()=>{const d=document.createElement("div");d.className="trial";d.style.cssText="flex-direction:column;align-items:flex-start;margin:12px 0";d.innerHTML=`<b>ご購入ありがとうございます</b><span>機種変更や​別のブラウザで​使うときは、​このコードで​ひらけます：<b>${esc(k.toUpperCase())}</b></span><span>スクリーンショットで​保存してください。</span>`;$("app").prepend(d)},300);u.searchParams.delete("k");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}})();
 const daysLeft=()=>Math.max(0,Math.ceil((PAY.t0+TRIAL_DAYS*864e5-Date.now())/864e5));
 const paid=()=>PAY.ok||!!S.tour;
 const locked=()=>!paid()&&daysLeft()<=0;
