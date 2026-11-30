@@ -31,7 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Goth
 .stamp{border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:1px 12px;font:500 13px Jost,sans-serif;backdrop-filter:blur(4px);background:rgba(255,255,255,.12)}
 h2{font:800 24px/1.3 "Shippori Mincho B1",serif;margin:0}
 .kick{font-size:20px;color:var(--rose);display:block;margin-bottom:2px}
-.pay{text-align:center}.pay .pr{font:700 40px "Zen Kaku Gothic New",sans-serif;margin:14px 0 4px}.pay ul{text-align:left;margin:18px auto;padding-left:1.2em;max-width:22em;font-size:15px;line-height:1.9}.pay .card{text-align:left}.pay .card .pr,.pay .card>.lead{text-align:center}.trial{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blush);border-radius:14px;padding:10px 14px;margin:12px 0 0;font-size:14px}.trial button{border:0;background:none;font:700 14px "Zen Kaku Gothic New",sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer;padding:6px}
+.pay{text-align:center}.pay h3{font-size:17px;line-height:1.5}.pay .pr{font:700 40px "Zen Kaku Gothic New",sans-serif;margin:14px 0 4px}.pay ul{text-align:left;margin:18px auto;padding-left:1.2em;max-width:22em;font-size:15px;line-height:1.9}.pay .card{text-align:left}.pay .card .pr,.pay .card>.lead{text-align:center}.trial{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blush);border-radius:14px;padding:10px 14px;margin:12px 0 0;font-size:14px}.trial button{border:0;background:none;font:700 14px "Zen Kaku Gothic New",sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer;padding:6px}
 .lead{color:var(--mute);font-size:14px;margin:6px 0 0}
 .rg{font-size:13px;color:var(--mute);margin:14px 0 8px}
 .sec{margin-top:34px}
@@ -464,7 +464,7 @@ const ico='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L
 const sb=(t,lang)=>{SAY.push([t,lang||"en-GB"]);return `<button class="say" data-say="${SAY.length-1}" aria-label="音声を聞く">${ico}</button>`};
 const star='<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
 const isFav=t=>FAV.some(f=>f[0]===t);
-const R=(en,jp,lang,who,cls)=>{lang=lang||"en-GB";const lc=locFor(en);SAY.push([en.split(" / ")[0],lang,en,jp,lc]);const i=SAY.length-1;
+const R=(en,jp,lang,who,cls)=>{lang=lang||"en-GB";const lc=paid()?locFor(en):[];SAY.push([en.split(" / ")[0],lang,en,jp,lc]);const i=SAY.length-1;
   return `<div class="row ${cls||""}"><button class="tap" data-show="${i}" aria-label="大きく​見せる">${who?`<span class="who">${esc(who)}</span>`:""}<span class="e en">${esc(en)}</span>${lc.map(l=>`<span class="lc"><i>${l[0]}</i>${esc(l[1])}</span>`).join("")}<span class="j">${esc(jp)}</span></button><button class="say" data-say="${i}" aria-label="音声を聞く">${ico}</button><button class="fav" data-fav="${i}" aria-pressed="${isFav(en)}" aria-label="お気に入り">${star}</button></div>`};
 function togFav(s){const i=FAV.findIndex(f=>f[0]===s[2]);if(i<0){FAV.push([s[2],s[3],s[1]]);toast("お気に入りに​入れました")}else{FAV.splice(i,1);toast("お気に入りから​外しました")}save();return i<0}
 let SHI=-1;
@@ -557,7 +557,9 @@ function vText(){
   const chap=(i,c,inner,cnt,open)=>`<details class="ch"${open?" open":""}><summary><span class="no">No.${i}</span><span><b>${c}</b><span class="c">${cnt}</span></span><span class="ar">›</span></summary><div class="body">${inner}</div></details>`;
   let h=cover()+(S.name.trim()?"":`<div class="tbox"><span class="lead" style="margin:0">お名前​（ローマ字）を​入れると、​ホテルの​予約の​文や​自己紹介に、​あなたの​名前が​入ります。</span><div class="bar"><button class="btn ghost" data-tab="setup">名前を​入れる</button></div></div>`)+`<div class="sec"><h2><span class="kick it">Phrasebook</span>場面別フレーズ</h2><p class="lead">文を​タップすると​大きく​表示されて、​そのまま​相手に​見せられます。​英語が​通じに​くい国では、​現地の​ことばも​ついています。▶で発音、☆で​お気に入りに​入ります。</p>`;
   h+=chap(1,BASIC.n,`<div class="sub">英語の基本</div>${phr(BASIC.p)}${loc}`,`${BASIC.p.length}フレーズ＋現地の​ことば`,true);
-  purs().forEach((p,k)=>{
+  const ps=purs(),freeId=(ps.find(p=>p.id==="move")||ps[0]||{}).id;
+  ps.forEach((p,k)=>{
+    if(!paid()&&p.id!==freeId){h+=chap(k+2,p.n,payBox(p.n+"は​購入後に​ひらけます"),"🔒 購入後に​ひらけます",false);return}
     const dl=`<div class="sub">会話の例</div><div class="dlg">${p.d.map(x=>R(fill(x[1]),fill(x[2]),"en-GB",x[0]==="me"?"あなた":x[0],x[0]==="me"?"me":"")).join("")}</div>`;
     const sw=`<div class="sub">言いかえ練習</div><div class="swap"><div class="j">${p.w[1]}</div><div class="e en" id="sw-${p.id}">${esc(p.w[0].replace("___",p.w[2][0][0]))}</div><div class="chips" style="margin-top:8px">${p.w[2].map((o,n)=>`<button class="chip" data-sw="${p.id}" data-n="${n}" aria-pressed="${n===0}">${o[1]}</button>`).join("")}</div></div>`;
     h+=chap(k+2,p.n,dl+`<div class="sub">使える​フレーズ</div>`+phr(p.p)+sw,`会話＋${p.p.length}フレーズ`,false)
@@ -613,37 +615,33 @@ function vQuiz(){
   }
   $("app").innerHTML=h+`</div>`
 }
-const BUY_URL="";const PRICE="980円";const UH="1f6985ab";const TRIAL_DAYS=7;
+const BUY_URL="";const PRICE="980円";const UH="1f6985ab";
 function fnv(t){let h=0x811c9dc5;for(const b of new TextEncoder().encode(t)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")}
 let PAY={t0:0,ok:false};try{PAY=Object.assign(PAY,JSON.parse(localStorage.getItem("tabi_pay")||"{}"))}catch(e){}
 const savePay=()=>{try{localStorage.setItem("tabi_pay",JSON.stringify(PAY))}catch(e){}};
-if(!PAY.t0){PAY.t0=Date.now();savePay()}
 function tryCode(c){c=String(c||"").trim().toUpperCase().replace(/\s/g,"");if(c&&fnv(c)===UH){PAY.ok=true;savePay();return true}return false}
 (function(){try{const u=new URL(location.href),k=u.searchParams.get("k");if(k){if(tryCode(k))setTimeout(()=>{const d=document.createElement("div");d.className="trial";d.style.cssText="flex-direction:column;align-items:flex-start;margin:12px 0";d.innerHTML=`<b>ご購入ありがとうございます</b><span>機種変更や​別のブラウザで​使うときは、​このコードで​ひらけます：<b>${esc(k.toUpperCase())}</b></span><span>スクリーンショットで​保存してください。</span>`;$("app").prepend(d)},300);u.searchParams.delete("k");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}})();
-const daysLeft=()=>Math.max(0,Math.ceil((PAY.t0+TRIAL_DAYS*864e5-Date.now())/864e5));
 const paid=()=>PAY.ok||!!S.tour;
-const locked=()=>!paid()&&daysLeft()<=0;
 function buy(){if(BUY_URL)location.href=BUY_URL;else toast("お支払いページは準備中です")}
-function vPay(){
-  $("app").innerHTML=`<div class="sec pay"><h2><span class="kick it">Thank you for trying</span>無料体験期間が​終わりました</h2><p class="lead">続けて​使うには、​アプリを​ご購入ください。</p>
-  <div class="card"><div class="pr">${PRICE}</div><p class="lead">買い切り・​追加料金なし</p>
-  <ul><li>20か国・​目的別の​フレーズ</li><li>10の​現地語と​ネイティブ音声</li><li>自己紹介・​お気に入り・​クイズ</li><li>オフラインでも​使える</li></ul>
-  <button class="btn wide" data-act="buy" style="margin-top:6px">購入する</button></div>
-  <div class="card"><label class="f" for="ucode" style="margin-top:0">購入済みの方</label><p class="lead" style="margin:0 0 10px;text-align:left">お支払い後に​表示された​コードを​入れてください。</p><input type="text" id="ucode" autocomplete="off" autocapitalize="characters" placeholder="TABI-XXXXXX"><button class="btn ghost wide" data-act="ucode" style="margin-top:12px">コードで​ひらく</button></div></div>`;
-}
+function payBox(t){return `<div class="card pay"><span class="kick it">Full version</span><h3 style="margin:6px 0 0">${t}</h3><div class="pr">${PRICE}</div><p class="lead">買い切り・​追加料金なし</p>
+  <ul><li>すべての​場面の​フレーズと​会話</li><li>10の​現地語の​表示と​ネイティブ音声</li><li>自己紹介・​お気に入り・​クイズ</li></ul>
+  <button class="btn wide" data-act="buy" style="margin-top:6px">購入する</button>
+  <details style="margin-top:16px"><summary style="cursor:pointer;font-size:14px">購入済みの方​（コードで​ひらく）</summary><input type="text" autocomplete="off" autocapitalize="characters" placeholder="TABI-XXXXXX" style="margin-top:10px"><button class="btn ghost wide" data-act="ucode" style="margin-top:10px">コードで​ひらく</button></details></div>`}
+function vLock(t){SAY=[];$("app").innerHTML=cover()+`<div class="sec">${payBox(t)}</div>`}
+const LOCKT={fav:"お気に入りは​購入後に​使えます",intro:"英語の​自己紹介は​購入後に​使えます",quiz:"練習クイズは​購入後に​使えます"};
 function render(){
   if(tab==="agency"){$("tabs").hidden=true;vAgency();return}
-  if(locked()){$("tabs").hidden=true;vPay();return}
+  if(!paid()&&ok()&&LOCKT[tab]){$("tabs").hidden=false;document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));vLock(LOCKT[tab]);return}
   const has=ok();$("tabs").hidden=!has;if(!has)tab="setup";
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));
   ({text:vText,fav:vFav,intro:vIntro,quiz:vQuiz,setup:vSetup})[tab]();
-  if(!paid()&&has){const d=document.createElement("div");d.className="trial";d.innerHTML=`<span>無料体験 ​あと${daysLeft()}日</span><button data-act="buy">${PRICE}で​購入</button>`;$("app").prepend(d)}
+  if(!paid()&&has){const d=document.createElement("div");d.className="trial";d.innerHTML=`<span>無料版​（一部の​場面のみ）</span><button data-act="buy">${PRICE}で​すべて​ひらく</button>`;$("app").prepend(d)}
 }
 function readForm(){S.name=$("fn").value;S.town=$("ft").value;S.job=$("fj").value;S.club=$("fc")?$("fc").value:S.club}
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b)return;
   if(b.dataset.act==="buy"){buy();return}
-  if(b.dataset.act==="ucode"){if(tryCode($("ucode").value)){toast("ご購入ありがとうございます");tab="text";render();scrollTo(0,0)}else toast("コードが​ちがうようです");return}
+  if(b.dataset.act==="ucode"){if(tryCode(b.parentElement.querySelector("input").value)){toast("ご購入ありがとうございます");tab="text";render();scrollTo(0,0)}else toast("コードが​ちがうようです");return}
   if(b.dataset.tab){if(tab==="setup"&&$("fn"))readForm(),save();tab=b.dataset.tab;if(tab==="quiz")Q=null;render();scrollTo(0,0);return}
   if(b.dataset.say){const s=SAY[+b.dataset.say];if(s)speak(s[0],s[1]);return}
   if(b.dataset.shi!==undefined&&SH){SHI=+b.dataset.shi;drawShow();return}
