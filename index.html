@@ -615,7 +615,7 @@ function vQuiz(){
   }
   $("app").innerHTML=h+`</div>`
 }
-const BUY_URL="";const PRICE="980円";const UH="1f6985ab";
+const BUY_URL="https://buy.stripe.com/8x27sM2DK5kxaZUdsz4gg00";const PRICE="980円";const UH="1f6985ab";
 function fnv(t){let h=0x811c9dc5;for(const b of new TextEncoder().encode(t)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")}
 let PAY={t0:0,ok:false};try{PAY=Object.assign(PAY,JSON.parse(localStorage.getItem("tabi_pay")||"{}"))}catch(e){}
 const savePay=()=>{try{localStorage.setItem("tabi_pay",JSON.stringify(PAY))}catch(e){}};
