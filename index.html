@@ -487,30 +487,38 @@ function drawShow(){const s=SH,lc=s[4]||[];
   if(SHI<0){$("sbig").textContent=s[2];$("ssub").textContent=s[3]}else{$("sbig").textContent=lc[SHI][1];$("ssub").textContent=s[2]+"\n"+s[3]}
   $("sfav").textContent=isFav(s[2])?"★ お気に入り済み":"☆ お気に入り"}
 function closeShow(){$("show").hidden=true;SH=null;render()}
-const tEnc=o=>[...new TextEncoder().encode(["1",o.c,o.n,o.d.join("."),o.p.join(".")].map(x=>String(x).replace(/\|/g," ")).join("|"))].map(b=>b.toString(16).padStart(2,"0")).join("");
-function tDec(h){try{if(!/^[0-9a-f]+$/.test(h)||h.length%2)return null;const b=new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));const [v,c,n,d,p]=new TextDecoder().decode(b).split("|");if(v!=="1")return null;
-  const o={c:c||"",n:n||"",d:(d||"").split(".").filter(id=>DEST.some(x=>x.id===id)),p:(p||"").split(".").filter(id=>PUR.some(x=>x.id===id))};return o.d.length&&o.p.length?o:null}catch(e){return null}}
+const TPUB={"kty":"EC","crv":"P-256","x":"etT_TfOQ0i8iNZNAb7aTuYfOLkDRnaVy4JLNvljjFqU","y":"o44CaIbmDSKg8jXa3_F9_qgDKid0UtDy9Arotkn0mkQ"};
+const b64e=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),b64d=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+const today=()=>{const d=new Date();return ""+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")};
+async function licCheck(key){try{const [pl,sg]=String(key||"").trim().split(".");const k=await crypto.subtle.importKey("jwk",TPUB,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+  if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64d(sg),b64d(pl)))return null;const [v,c,x,f]=new TextDecoder().decode(b64d(pl)).split("|");return v==="2"?{c,x,demo:f==="d",key:pl+"."+sg}:null}catch(e){return null}}
+let AGL=null;
+const tEnc=o=>AGL.key+"."+b64e(new TextEncoder().encode([o.n,o.d.join("."),o.p.join(".")].map(x=>String(x).replace(/\|/g," ")).join("|")));
+async function tDec(h){try{const a=h.split(".");if(a.length!==3)return null;const L=await licCheck(a[0]+"."+a[1]);if(!L)return null;const [n,d,p]=new TextDecoder().decode(b64d(a[2])).split("|");
+  const o={c:L.c,x:L.x,demo:L.demo,n:n||"",d:(d||"").split(".").filter(id=>DEST.some(x=>x.id===id)),p:(p||"").split(".").filter(id=>PUR.some(x=>x.id===id))};return o.d.length&&o.p.length?o:null}catch(e){return null}}
+function agKey(k){licCheck(k).then(L=>{if(!L||L.demo){toast("ライセンスキーを​確認できませんでした");return}if(L.x<today()){toast("この​ライセンスキーは​期限が​切れています");return}AGL=L;try{localStorage.setItem("tabi_agk",L.key)}catch(e){}if(tab==="agency")render()})}
 function readHash(){const h=location.hash.slice(1);
-  if(h==="agency"){tab="agency";return}
-  if(h.startsWith("tour-")){const t=tDec(h.slice(5));if(!t){toast("ツアーの​リンクを​読み込めませんでした");return}
-    if(!S.tour||S.tour.h!==h){S.dest=t.d.slice();S.pur=t.p.slice();S.tour={c:t.c,n:t.n,d:t.d,p:t.p,h};save();toast("ツアー専用の​テキストを​開きました")}
-    if(tab==="agency"||tab==="setup")tab="text"}}
-let AG={c:"",n:"",d:[],p:[],base:""};
+  if(h==="agency"||h.startsWith("agency-")){tab="agency";let k=h.slice(7);try{k=k||localStorage.getItem("tabi_agk")||""}catch(e){}if(k&&!AGL)agKey(k);if(h.length>6)try{history.replaceState(null,"",location.pathname+location.search+"#agency")}catch(e){}return}
+  if(h.startsWith("tour-")){tDec(h.slice(5)).then(t=>{if(!t){toast("ツアーの​リンクを​読み込めませんでした");return}
+    if(t.x<today()){toast("この​ツアーの​リンクは​期限が​切れています");return}
+    if(!S.tour||S.tour.h!==h){S.dest=t.d.slice();S.pur=t.p.slice();S.tour={c:t.c,n:t.n,d:t.d,p:t.p,h,x:t.x,demo:t.demo,ok:1};save();toast("ツアー専用の​テキストを​開きました")}
+    if(tab==="agency"||tab==="setup")tab="text";render()})}}
+let AG={n:"",d:[],p:[],base:""};
 function loadQR(cb){if(window.qrcode)return cb();const sc=document.createElement("script");sc.src="qrcode.js";sc.onload=cb;sc.onerror=()=>toast("QRコードを​作れませんでした");document.head.appendChild(sc)}
 function agUrl(){const base=(AG.base||(location.origin+location.pathname)).split("#")[0];return base+"#tour-"+tEnc(AG)}
 function vAgency(){
+  if(!AGL){$("app").innerHTML=`<div class="sec"><h2><span class="kick it">For travel agencies</span>ツアー専用リンクを​つくる</h2><p class="lead">ご契約の​旅行会社さま専用の​画面です。​お渡しした​ライセンスキーを​入れてください。</p><label class="f" for="agk">ライセンスキー</label><input type="text" id="agk" class="en" autocomplete="off"><button class="btn wide" data-act="agkey" style="margin-top:14px">ひらく</button><p class="lead" style="margin-top:22px">ご利用の​ご相談は <a href="mailto:contact@tabikotoba.jp">contact@tabikotoba.jp</a> まで。​サービスの​ご案内は <a href="for-agency/">こちら</a>。</p></div>`;return}
   const chip=(g,id,label)=>`<button class="chip" data-ag="${g}" data-v="${id}" aria-pressed="${AG[g].includes(id)}">${label}</button>`;
   $("app").innerHTML=`<div class="sec"><h2><span class="kick it">For travel agencies</span>ツアー専用リンクを​つくる</h2>
   <p class="lead">行き先と​場面を​選ぶと、​お客様に​配る​リンクとQRコードが​できます。​お客様は​読み取るだけで、​設定なしに​ツアー専用の​英会話テキストが​開きます。​アプリの​インストールは​不要です。</p>
-  <label class="f" for="agc">会社名・団体名</label><input type="text" id="agc" placeholder="さくら旅行" value="${esc(AG.c)}">
-  <label class="f" for="agn">ツアー名</label><input type="text" id="agn" placeholder="パリと​ロンドン 8日間" value="${esc(AG.n)}">
+  <div class="tbox"><span class="lead" style="margin:0">ご契約名</span><b>${esc(AGL.c)}</b><span class="lead" style="margin:0">有効期限：${AGL.x.slice(0,4)}年${+AGL.x.slice(4,6)}月${+AGL.x.slice(6)}日まで</span></div><label class="f" for="agn">ツアー名</label><input type="text" id="agn" placeholder="パリと​ロンドン 8日間" value="${esc(AG.n)}">
   <label class="f" style="margin-bottom:0">行き先</label>${REG.map(r=>`<div class="rg">${r[1]}</div><div class="chips">${DEST.filter(d=>d.r===r[0]).map(d=>chip("d",d.id,d.n)).join("")}</div>`).join("")}
   <label class="f">入れる場面 <small>（​「まずは​これだけ」は​自動で​入ります）</small></label><div class="chips">${PUR.map(p=>chip("p",p.id,p.n)).join("")}</div>
-  <label class="f" for="agb">公開URL <small>（アプリを​公開している​アドレス。​空欄なら​今の​アドレス）</small></label><input type="text" id="agb" class="en" placeholder="https://manabino-mikata.com/tabi/" value="${esc(AG.base)}">
+  <label class="f" for="agb">公開URL <small>（アプリを​公開している​アドレス。​空欄なら​今の​アドレス）</small></label><input type="text" id="agb" class="en" placeholder="https://tabikotoba.jp/" value="${esc(AG.base)}">
   <button class="btn wide" data-act="agmake">リンクとQRコードを​つくる</button>
   <div id="agout"></div></div>`
 }
-function agMake(){AG.c=$("agc").value.trim();AG.n=$("agn").value.trim();AG.base=$("agb").value.trim();
+function agMake(){AG.n=$("agn").value.trim();AG.base=$("agb").value.trim();
   if(!AG.d.length){toast("行き先を​1つ以上​えらんでください");return}if(!AG.p.length){toast("場面を​1つ以上​えらんでください");return}
   const u=agUrl(),ds=DEST.filter(d=>AG.d.includes(d.id)).map(d=>d.n).join("・"),ps=PUR.filter(p=>AG.p.includes(p.id)).map(p=>p.n).join("・");
   $("agout").innerHTML=`<div class="ag-out"><div><div class="sub">お客様に​配る​リンク</div><div class="url" id="agu"></div><div class="bar"><button class="btn" data-act="agcopy">リンクを​コピー</button><a class="btn ghost" id="agprev" target="_blank" rel="noopener">お客様の​画面を​見る</a></div></div>
@@ -518,7 +526,7 @@ function agMake(){AG.c=$("agc").value.trim();AG.n=$("agn").value.trim();AG.base=
   <div class="card"><div class="co" id="cc"></div><div class="tn" id="ct"></div><div class="qr" id="cq"></div>
   <p>出発前に、​スマホで​このQRコードを​読み取ってください。​行き先に​合わせた​英会話テキストが​開きます。​アプリの​インストールは​不要です。</p></div>
   <p class="lead" id="cinfo"></p></div></div>`;
-  $("agu").textContent=u;$("agprev").href=u;$("cc").textContent=AG.c||"";$("ct").textContent=AG.n||"ツアー専用 英会話テキスト";$("cinfo").textContent="行き先："+ds+"　／　場面：まずは​これだけ・"+ps;
+  $("agu").textContent=u;$("agprev").href=u;$("cc").textContent=AGL.c||"";$("ct").textContent=AG.n||"ツアー専用 英会話テキスト";$("cinfo").textContent="行き先："+ds+"　／　場面：まずは​これだけ・"+ps;
   loadQR(()=>{try{qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];const q=qrcode(0,"M");q.addData(u,"Byte");q.make();$("cq").innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){toast("QRコードを​作れませんでした")}});
   $("agout").scrollIntoView({behavior:"smooth"})}
 function applyFs(){document.documentElement.style.setProperty("--z",S.fs||1)}
@@ -653,7 +661,7 @@ let PAY={t0:0,ok:false};try{PAY=Object.assign(PAY,JSON.parse(localStorage.getIte
 const savePay=()=>{try{localStorage.setItem("tabi_pay",JSON.stringify(PAY))}catch(e){}};
 function tryCode(c){c=String(c||"").trim().toUpperCase().replace(/\s/g,"");if(c&&fnv(c)===UH){PAY.ok=true;savePay();return true}return false}
 (function(){try{const u=new URL(location.href),k=u.searchParams.get("k");if(k){if(tryCode(k))setTimeout(()=>{const d=document.createElement("div");d.className="trial";d.style.cssText="flex-direction:column;align-items:flex-start;margin:12px 0";d.innerHTML=`<b>ご購入​ありがとう​ございます</b><span>機種変更や​別の​ブラウザで​使う​ときは、​この​コードで​ひらけます​：<b>${esc(k.toUpperCase())}</b></span><span>スクリーンショットで​保存してください。</span>`;$("app").prepend(d)},300);u.searchParams.delete("k");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}})();
-const paid=()=>PAY.ok||!!S.tour;
+const paid=()=>PAY.ok||!!(S.tour&&S.tour.ok&&!S.tour.demo&&S.tour.x>=today());
 function buy(){if(BUY_URL)location.href=BUY_URL;else toast("お支払い​ページは​準備中です")}
 function payBox(t){return `<div class="card pay"><span class="kick it">Full version</span><h3 style="margin:6px 0 0">${t}</h3><div class="pr">${PRICE}</div><p class="lead">買い切り・追加料金なし</p>
   <ul><li>すべての​場面の​フレーズと​会話</li><li>10の​現地語の​表示と​ネイティブ音声</li><li>自己紹介・​お気に入り・クイズ</li></ul>
@@ -676,6 +684,7 @@ document.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b)return;
   if(b.dataset.act==="kana"){S.kana=!S.kana;save();const y=scrollY;render();scrollTo(0,y);toast(S.kana?"よく​使う​文に​カタカナの​読み方を​表示します":"読み方を​かくしました");return}
   if(b.dataset.act==="slow"){S.slow=!S.slow;save();b.setAttribute("aria-pressed",S.slow);toast(S.slow?"ゆっくり再生に​しました":"ふつうの​速さにも​どしました");return}
+  if(b.dataset.act==="agkey"){agKey($("agk").value);return}
   if(b.dataset.act==="buy"){buy();return}
   if(b.dataset.act==="ucode"){if(tryCode(b.parentElement.querySelector("input").value)){toast("ご購入​ありがとう​ございます");tab="text";render();scrollTo(0,0)}else toast("コードが​ちがうようです");return}
   if(b.dataset.tab){if(tab==="setup"&&$("fn"))readForm(),save();tab=b.dataset.tab;if(tab==="quiz")Q=null;render();scrollTo(0,0);return}
