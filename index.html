@@ -561,7 +561,7 @@ function vSetup(){
   <label class="f">文字の​大きさ</label><div class="chips">${[[1,"ふつう"],[1.15,"大きめ"],[1.3,"とても​大きい"]].map(x=>`<button class="chip" data-fs="${x[0]}" aria-pressed="${(S.fs||1)===x[0]}">${x[1]}</button>`).join("")}</div>
   <button class="btn wide" data-act="make">${first?"わたしの​テキストを​つくる":"この​内容で​更新する"}</button>
   ${first?"":`<div class="sec"><h2 style="font-size:19px">ネットなしで​使うには</h2><p class="lead">ホーム画面に​追加すると、​機内や​現地で​ネットが​なくても​開けます​（公開サイトから​開いた​とき）。iPhoneはSafariの​共有ボタン→「ホーム画面に​追加」、Androidはメニュー→「ホーム画面に​追加」。</p></div>`}
-  <p class="note">気に​なる​表現や、​追加してほしい​フレーズが​あれば hello@tabikotoba.jp まで​お知らせ​ください。</p></div>`
+  <p class="note">気に​なる​表現や、​追加してほしい​フレーズが​あれば contact@tabikotoba.jp まで​お知らせ​ください。</p></div>`
 }
 function vText(){
   SAY=[];
@@ -582,7 +582,7 @@ function vText(){
     const n=pp.length+gr.reduce((a,g)=>a+g[1].length,0);
     h+=chap(k+2,p.n,dl+hl+`<div class="sub">使える​フレーズ</div>`+phr(pp)+gl+sw,`会話＋聞き取り${hr.length}＋${n}フレーズ`,false)
   });
-  $("app").innerHTML=h+`<p class="note">気に​なる​表現や、​追加してほしい​フレーズが​あれば hello@tabikotoba.jp まで​お知らせ​ください。</p></div>`;
+  $("app").innerHTML=h+`<p class="note">気に​なる​表現や、​追加してほしい​フレーズが​あれば contact@tabikotoba.jp まで​お知らせ​ください。</p></div>`;
   if(QS){$("q").value=QS;doSearch(QS)}
 }
 let QS="";
