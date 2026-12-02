@@ -667,7 +667,7 @@ const monOn=()=>!!PAY.mx&&PAY.mx>=today();
 const paid=()=>PAY.ok||monOn()||!!(S.tour&&S.tour.ok&&!S.tour.demo&&S.tour.x>=today());
 function buy(){if(BUY_URL)location.href=BUY_URL;else toast("お支払い​ページは​準備中です")}
 function payBox(t){return `<div class="card pay"><span class="kick it">Full version</span><h3 style="margin:6px 0 0">${t}</h3><div class="pr">${PRICE}</div><p class="lead">買い切り・追加料金なし</p>
-  <ul><li>すべての​場面の​フレーズと​会話</li><li>10の​現地語の​表示と​ネイティブ音声</li><li>自己紹介・​お気に入り・クイズ</li></ul>
+  <ul><li>すべての​場面の​フレーズと​会話</li><li>10の​現地語の​表示と​音声</li><li>自己紹介・​お気に入り・クイズ</li></ul>
   <button class="btn wide" data-act="buy" style="margin-top:6px">購入する</button>
   <p style="margin:10px 0 0;font-size:12px;text-align:center"><a href="legal/" target="_blank" rel="noopener" style="color:var(--mute)">特定商取引法に​基づく​表記</a></p>
   <details style="margin-top:16px"><summary style="cursor:pointer;font-size:14px">購入済みの​方​（コードで​ひらく）</summary><input type="text" autocomplete="off" autocapitalize="characters" placeholder="TABI-XXXXXX" style="margin-top:10px"><button class="btn ghost wide" data-act="ucode" style="margin-top:10px">コードで​ひらく</button></details></div>`}
