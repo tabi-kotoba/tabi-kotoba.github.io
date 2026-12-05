@@ -139,6 +139,8 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 .srch{display:flex;gap:8px;align-items:center;margin:4px 0 14px}.srch input{flex:1;min-width:0;font:16px "Zen Kaku Gothic New",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}.srch .chip{flex:none;white-space:nowrap}.qsc{font-size:11px;color:var(--rose,#b4545a);margin-top:10px}
 .kn{display:block;font-size:12px;color:var(--rose,#b4545a);margin-top:2px;letter-spacing:.02em}
 .inst{border-top:1px solid var(--line);padding:12px 0}.inst:last-of-type{border-bottom:1px solid var(--line);margin-bottom:16px}.inst summary{font-weight:700;cursor:pointer}.steps{margin:10px 0 4px;padding-left:1.4em;font-size:15px;line-height:1.9}.steps li{margin-bottom:4px}
+.sg{border-top:1px solid var(--line);padding:10px 0}.sg:last-child{border-bottom:1px solid var(--line)}.sg>summary{font-weight:700;cursor:pointer;padding:4px 0}.stg{justify-content:center;margin-bottom:14px}.dates{display:flex;gap:8px;align-items:center}.dates input{flex:1;min-width:0;font:16px "Zen Kaku Gothic New",sans-serif;padding:11px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.emc{border:2px solid var(--ink);border-radius:18px;padding:16px 18px;margin:0 0 16px;background:var(--bg)}.emt{font-size:12px;color:var(--rose,#b4545a);font-weight:700;margin-bottom:6px}.eml{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.6;word-break:normal}.eml.en{border-top:0;font-size:20px}.eml b{font-weight:700}.emi{font-size:1.15em;font-weight:700;color:var(--rose,#b4545a)}.emaddr{font-size:22px;font-weight:700;line-height:1.5;padding:12px 0 2px;border-top:1px solid var(--line);word-break:normal}textarea{width:100%;font:16px "Zen Kaku Gothic New",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -146,7 +148,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 <nav class="tabs" id="tabs" hidden>
   <button data-tab="text" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>フレーズ</button>
   <button data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>お気に入り</button>
-  <button data-tab="intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>自己紹介</button>
+  <button data-tab="intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>わたし</button>
   <button data-tab="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>練習</button>
   <button data-tab="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>旅の設定</button>
 </nav>
@@ -554,6 +556,88 @@ function cover(){
   <div class="stamps">${ds.map(d=>`<span class="stamp">${esc(d.en.replace("the ",""))}</span>`).join("")}</div>
   <p>${purs().map(p=>p.n).join(" ／ ")}</p></div>`
 }
+const EML=["ko","tw","cn","th","vi","id","fr","it","es","de"];
+const EMT={
+a1:["I have a food allergy. I cannot eat the following:","食物アレルギーが​あります。​次の​ものが​食べられません。","저는 음식 알레르기가 있습니다. 다음 음식을 먹을 수 없습니다:","我有食物過敏，不能吃以下食物：","我有食物过敏，不能吃以下食物：","ฉันแพ้อาหาร ฉันกินอาหารต่อไปนี้ไม่ได้:","Tôi bị dị ứng thực phẩm. Tôi không thể ăn những thứ sau:","Saya alergi makanan. Saya tidak bisa makan yang berikut ini:","J'ai une allergie alimentaire. Je ne peux pas manger :","Ho un'allergia alimentare. Non posso mangiare:","Tengo alergia alimentaria. No puedo comer:","Ich habe eine Lebensmittelallergie. Ich darf Folgendes nicht essen:"],
+a2:["Even a small amount can make me seriously ill.","少しの​量でも、​ひどく​具合が​悪くなることがあります。","조금만 먹어도 심하게 아플 수 있습니다.","即使少量也可能讓我嚴重不適。","即使少量也可能让我严重不适。","แม้เพียงเล็กน้อยก็อาจทำให้ฉันป่วยหนักได้","Chỉ một lượng nhỏ cũng có thể khiến tôi bị bệnh nặng.","Sedikit saja bisa membuat saya sakit parah.","Même une petite quantité peut me rendre gravement malade.","Anche una piccola quantità può farmi stare molto male.","Incluso una pequeña cantidad puede hacerme enfermar gravemente.","Schon kleine Mengen können mich schwer krank machen."],
+m1:["I have the following medical condition(s):","次の​持病が​あります。","저는 다음 질환이 있습니다:","我有以下疾病：","我有以下疾病：","ฉันมีโรคประจำตัวดังนี้:","Tôi có các bệnh sau:","Saya memiliki kondisi medis berikut:","J'ai les problèmes de santé suivants :","Ho le seguenti patologie:","Tengo las siguientes enfermedades:","Ich habe folgende Erkrankungen:"],
+m2:["Medicine I take:","飲んでいる​薬","복용 중인 약:","正在服用的藥物：","正在服用的药物：","ยาที่ฉันกินอยู่:","Thuốc tôi đang dùng:","Obat yang saya minum:","Médicaments que je prends :","Farmaci che assumo:","Medicamentos que tomo:","Medikamente, die ich einnehme:"],
+b1:["Blood type:","血液型","혈액형:","血型：","血型：","กรุ๊ปเลือด:","Nhóm máu:","Golongan darah:","Groupe sanguin :","Gruppo sanguigno:","Grupo sanguíneo:","Blutgruppe:"],
+h1:["Please take me to this address.","この​住所まで​連れて行ってください。","이 주소로 가 주세요.","請載我到這個地址。","请送我到这个地址。","กรุณาพาฉันไปที่อยู่นี้","Xin hãy đưa tôi đến địa chỉ này.","Tolong antar saya ke alamat ini.","Emmenez-moi à cette adresse, s'il vous plaît.","Mi porti a questo indirizzo, per favore.","Lléveme a esta dirección, por favor.","Bitte bringen Sie mich zu dieser Adresse."],
+e1:["In an emergency, please contact:","緊急の​ときは、​ここに​連絡してください。","긴급 시 연락처:","緊急聯絡人：","紧急联系人：","กรณีฉุกเฉิน กรุณาติดต่อ:","Trong trường hợp khẩn cấp, xin liên hệ:","Dalam keadaan darurat, hubungi:","En cas d'urgence, contactez :","In caso di emergenza, contattare:","En caso de emergencia, contacte con:","Im Notfall bitte kontaktieren:"],
+i1:["Travel insurance:","旅行保険","여행자 보험:","旅遊保險：","旅游保险：","ประกันการเดินทาง:","Bảo hiểm du lịch:","Asuransi perjalanan:","Assurance voyage :","Assicurazione di viaggio:","Seguro de viaje:","Reiseversicherung:"]};
+const EMA=[
+["eggs","卵","달걀","蛋","鸡蛋","ไข่","trứng","telur","œufs","uova","huevos","Eier"],
+["milk and dairy","牛乳・乳製品","우유·유제품","牛奶和乳製品","牛奶和乳制品","นมและผลิตภัณฑ์จากนม","sữa và các sản phẩm từ sữa","susu dan produk susu","lait et produits laitiers","latte e latticini","leche y lácteos","Milch und Milchprodukte"],
+["wheat","小麦","밀","小麥","小麦","ข้าวสาลี","lúa mì","gandum","blé","grano (frumento)","trigo","Weizen"],
+["buckwheat","そば","메밀","蕎麥","荞麦","บัควีท (โซบะ)","kiều mạch","soba (buckwheat)","sarrasin","grano saraceno","trigo sarraceno","Buchweizen"],
+["peanuts","落花生","땅콩","花生","花生","ถั่วลิสง","đậu phộng","kacang tanah","cacahuètes","arachidi","cacahuetes","Erdnüsse"],
+["tree nuts","ナッツ類","견과류","堅果","坚果","ถั่วเปลือกแข็ง","các loại hạt","kacang pohon","fruits à coque","frutta a guscio","frutos secos","Nüsse (Schalenfrüchte)"],
+["shrimp and crab","えび・かに","새우·게","蝦和螃蟹","虾和螃蟹","กุ้งและปู","tôm và cua","udang dan kepiting","crevettes et crabe","gamberi e granchi","gambas y cangrejo","Garnelen und Krebse"],
+["fish","魚","생선","魚","鱼","ปลา","cá","ikan","poisson","pesce","pescado","Fisch"],
+["soy","大豆","대두(콩)","大豆","大豆","ถั่วเหลือง","đậu nành","kedelai","soja","soia","soja","Soja"],
+["sesame","ごま","참깨","芝麻","芝麻","งา","mè (vừng)","wijen","sésame","sesamo","sésamo","Sesam"]];
+const EMM=[
+["diabetes","糖尿病","당뇨병","糖尿病","糖尿病","โรคเบาหวาน","tiểu đường","diabetes","diabète","diabete","diabetes","Diabetes"],
+["asthma","ぜんそく","천식","氣喘","哮喘","โรคหอบหืด","hen suyễn","asma","asthme","asma","asma","Asthma"],
+["high blood pressure","高血圧","고혈압","高血壓","高血压","ความดันโลหิตสูง","cao huyết áp","tekanan darah tinggi","hypertension","ipertensione","hipertensión","Bluthochdruck"],
+["heart disease","心臓病","심장병","心臟病","心脏病","โรคหัวใจ","bệnh tim","penyakit jantung","maladie cardiaque","cardiopatia","enfermedad cardíaca","Herzerkrankung"],
+["epilepsy","てんかん","뇌전증","癲癇","癫痫","โรคลมชัก","động kinh","epilepsi","épilepsie","epilessia","epilepsia","Epilepsie"],
+["pregnancy","妊娠中","임신 중","懷孕中","怀孕中","ตั้งครรภ์","đang mang thai","sedang hamil","grossesse","gravidanza","embarazo","Schwangerschaft"]];
+const em=()=>{S.em=Object.assign({al:[],md:[],alx:"",rx:"",bl:"",ho:"",cn:"",cp:"",ins:""},S.em||{});return S.em};
+const emLangs=()=>[...new Set(dests().map(d=>DLANG[d.id]).filter(Boolean))].map(c=>EML.indexOf(c)).filter(i=>i>=0);
+function emCards(){const E=em(),L=emLangs(),out=[];
+  const card=(t,rows)=>`<div class="emc"><div class="emt">${t}</div>${rows.join("")}</div>`;
+  const blk=(i,k,items,extra,k2)=>{const head=EMT[k][i],its=items.map(x=>x[i]).concat(i===0&&extra?[extra]:[]);return `<div class="eml${i===0?" en":" lc"}"><b>${esc(head).replace(/ :/g,"&nbsp;:")}</b>${its.length?`<span class="emi">${its.map(esc).join(i>=2&&i<=4?"、":", ")}</span>`:""}${k2?`<span>${esc(EMT[k2][i])}</span>`:""}</div>`};
+  const langs=[0].concat(L.map(i=>i+2));
+  const al=E.al.map(i=>EMA[i]);if(al.length||E.alx.trim())out.push(card("アレルギーカード",langs.map(i=>blk(i,"a1",al,E.alx.trim(),"a2")).concat(E.alx.trim()&&L.length?[`<p class="hint" style="margin:8px 0 0">自分で​入れた​食べ物​（${esc(E.alx.trim())}）は、​英語の​ままで​表示されます。</p>`]:[])));
+  const md=E.md.map(i=>EMM[i]);if(md.length||E.rx.trim()||E.bl)out.push(card("からだの​こと​カード",langs.map(i=>`<div class="eml${i===0?" en":" lc"}">${md.length?`<b>${esc(EMT.m1[i]).replace(/ :/g,"&nbsp;:")}</b><span class="emi">${md.map(x=>esc(x[i])).join(i>=2&&i<=4?"、":", ")}</span>`:""}${E.rx.trim()?`<b>${esc(EMT.m2[i])}</b><span class="emi">${esc(E.rx.trim())}</span>`:""}${E.bl?`<b>${esc(EMT.b1[i])} ${esc(E.bl)}</b>`:""}</div>`)));
+  if(E.ho.trim())out.push(card("ホテルに​帰る​カード",langs.map(i=>`<div class="eml${i===0?" en":" lc"}"><b>${esc(EMT.h1[i])}</b></div>`).concat([`<div class="emaddr">${esc(E.ho.trim()).replace(/\n/g,"<br>")}</div>`])));
+  const big=(k,val)=>langs.map(i=>`<div class="eml${i===0?" en":" lc"}"><b>${esc(EMT[k][i]).replace(/ :/g,"&nbsp;:")}</b></div>`).concat([`<div class="emaddr">${val}</div>`]);
+  if(E.cn.trim()||E.cp.trim())out.push(card("緊急連絡カード",big("e1",`${esc(E.cn.trim())}${E.cn.trim()&&E.cp.trim()?"<br>":""}${E.cp.trim()?`<a href="tel:${esc(E.cp.replace(/[^0-9+]/g,""))}" style="color:inherit">${esc(E.cp.trim())}</a>`:""}`)));
+  if(E.ins.trim())out.push(card("旅行保険カード",big("i1",esc(E.ins.trim()))));
+  return out.length?out.join(""):`<p class="hint">下の​項目を​入れると、​ここに​「見せる​カード」が​できます。</p>`}
+function vEm(){const E=em(),L=emLangs();
+  const chip=(g,i,l)=>`<button class="chip" data-em="${g}" data-v="${i}" aria-pressed="${E[g].includes(i)}">${l}</button>`;
+  const inp=(id,ph,v,cls)=>`<input type="text" id="em-${id}" class="${cls||""}" placeholder="${ph}" value="${esc(v)}" autocomplete="off">`;
+  return `<div class="sec"><h2><span class="kick it">Show &amp; tell</span>困った​ときカード</h2><p class="lead">アレルギーや​持病、​ホテルの​住所を​入れておくと、​英語${L.length?"と​現地の​ことば":""}の​「見せる​カード」に​なります。​お店や​病院、​タクシーで、​画面を​そのまま​見せてください。</p>
+  <div id="emcards">${emCards()}</div>
+  <label class="f">食物アレルギー</label><div class="chips">${EMA.map((x,i)=>chip("al",i,x[1])).join("")}</div>
+  <label class="f" for="em-alx">ほかに​食べられない​もの <small>（英語で。​例：kiwi, mango）</small></label>${inp("alx","kiwi",E.alx,"en")}
+  <label class="f">持病など</label><div class="chips">${EMM.map((x,i)=>chip("md",i,x[1])).join("")}</div>
+  <label class="f" for="em-rx">飲んでいる​薬 <small>（薬の​名前を​英字で）</small></label>${inp("rx","",E.rx,"en")}
+  <label class="f">血液型</label><div class="chips">${["A","B","O","AB"].map(x=>`<button class="chip" data-embl="${x}" aria-pressed="${E.bl===x}">${x}</button>`).join("")}</div>
+  <label class="f" for="em-ho">ホテルの​名前と​住所 <small>（予約確認メールから​コピーして​貼り付け。​現地の​文字の​ままが​おすすめ）</small></label><textarea id="em-ho" rows="3">${esc(E.ho)}</textarea>
+  <label class="f" for="em-cn">緊急連絡先の​名前 <small>（ローマ字で。​例：Taro Yamada (husband)）</small></label>${inp("cn","",E.cn,"en")}
+  <label class="f" for="em-cp">緊急連絡先の​電話番号 <small>（+81 から）</small></label>${inp("cp","+81 90 1234 5678",E.cp,"en")}
+  <label class="f" for="em-ins">旅行保険 <small>（会社名と​証券番号、​連絡先）</small></label>${inp("ins","",E.ins,"en")}
+  <p class="note">入れた​内容は、​この​スマホの​中だけに​保存されます。​外には​送られません。​カードの​文は​一般的な​表現です。​重い​アレルギーや​持病が​ある方は、​出発前に​かかりつけの​医師にも​相談してください。</p></div>`}
+let IV="em",STV=null;
+const STG=[["pre","出発前"],["go","出発の日"],["arr","到着の日"],["stay","滞在中"],["back","帰国の日"]];
+function stageNow(){if(!S.d1)return null;const t=today(),a=S.d1.replace(/-/g,""),b=(S.d2||"").replace(/-/g,"");if(t<a)return "pre";if(t===a)return "go";if(b&&t===b)return "back";if(b&&t>b)return "done";return "stay"}
+function shiori(){
+  const P=id=>PUR.find(p=>p.id===id)||{p:[],d:[]},H=(id,a,b)=>(HEAR[id]||[]).slice(a,b).flatMap(x=>[[x[0],x[1],"相手"],[x[2],x[3],"あなた"]]),Gp=(id,i)=>(((GRP[id]||[])[i]||[0,[]])[1]),now=stageNow(),st=STV||(now&&now!=="done"?now:"pre");
+  const rows=a=>{const seen=new Set();return a.filter(x=>{if(seen.has(x[0]))return false;seen.add(x[0]);return true}).map(x=>R(fill(x[0]),fill(x[1]),"en-GB",x[2]||"",x[2]==="あなた"?"me":"")).join("")};
+  let secs=[];
+  if(st==="pre")secs=[["まず​覚える​基本の​フレーズ",BASIC.p]];
+  else if(st==="go")secs=[["空港で​言われる​こと",H("move",6,10)],["チェックイン・保安検査",Gp("move",0)],["機内で​言われる​こと",H("plane",0,5)],["機内で",P("plane").p.slice(0,7)]];
+  else if(st==="arr")secs=[["入国審査・税関で​聞かれる​こと",H("move",0,6)],["荷物が​出てこない​とき",Gp("move",2)],["ホテルまでの​移動",P("ride").p.slice(0,6)],["ホテルの​チェックイン",H("hotel",0,3).concat(Gp("hotel",0))]];
+  else if(st==="stay"){const ids=["food","shop","market","sight","bar","spa","money"].filter(id=>S.pur.includes(id));secs=(ids.length?ids:["food","sight"]).map(id=>[String(P(id).n||""),H(id,0,3).concat(P(id).p.slice(0,4))]);secs.push(["困ったとき",P("tr").p.slice(0,5)])}
+  else secs=[["ホテルの​チェックアウト",H("hotel",4,7).concat(P("hotel").p.filter(x=>/check.?out/i.test(x[0])))],["免税の​手続き",Gp("shop",1).slice(2,4)],["空港で",H("move",6,10).concat(Gp("move",0))],["乗り継ぎ・遅れた​とき",Gp("move",1)]];
+  secs=secs.filter(x=>x[1].length);
+  let msg;const dd=x=>Math.round((new Date(x)-new Date(new Date().toDateString()))/864e5);
+  if(!S.d1)msg=`出発日を​入れると、​その​日に​必要な​フレーズが​自動で​出ます。`;
+  else if(now==="pre")msg=`出発まであと<b>${dd(S.d1+"T00:00")}日</b>です。`;
+  else if(now==="go")msg=`いよいよ​出発の​日です。​いってらっしゃい。`;
+  else if(now==="stay")msg=`旅行<b>${1-dd(S.d1+"T00:00")}日目</b>です。`;
+  else if(now==="back")msg=`帰国の​日です。​気を​つけて​お帰りください。`;
+  else msg=`おかえりなさい。​次の​旅の​日付を​入れると、​またしおりが​使えます。`;
+  const lock=st!=="pre"&&!paid();
+  const info=st==="pre"?dests().filter(d=>INFO[d.id]).map(d=>`<details class="sg"><summary>${d.n}の旅メモ</summary><dl class="info">${INFO[d.id].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl></details>`).join(""):"";
+  return `<div class="sec shiori"><h2><span class="kick it">Itinerary</span>旅のしおり</h2><p class="lead">${msg}</p>${S.d1?"":`<div class="bar" style="justify-content:center;margin-bottom:12px"><button class="btn ghost" data-tab="setup">出発日を​入れる</button></div>`}
+  <div class="chips stg">${STG.map(x=>`<button class="chip" data-stg="${x[0]}" aria-pressed="${x[0]===st}">${x[1]}${x[0]===now?" ●":""}</button>`).join("")}</div>
+  ${lock?payBox("旅の​しおり​「"+STG.find(x=>x[0]===st)[1]+"」は​購入後に​ひらけます"):secs.map((x,i)=>`<details class="sg"${i===0?" open":""}><summary>${x[0]}</summary>${rows(x[1])}</details>`).join("")+info}</div>`}
+
 let DIP=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();DIP=e});
 const isApp=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
 function installBox(){
@@ -581,6 +665,7 @@ function vSetup(){
   <label class="f" for="fj">お仕事</label><select id="fj">${JOBS.map(j=>`<option value="${j[0]}"${S.job===j[0]?" selected":""}>${j[1]}</option>`).join("")}</select>
   <label class="f">趣味 <small>（いくつでも）</small></label><div class="chips">${HOB.map(h=>chip("hob",h[0],h[1],S.hob.includes(h[0]))).join("")}</div>
   <div id="clubbox"${S.pur.includes("ex")?"":" hidden"}><label class="f" for="fc">所属している​クラブ・団体 <small>（英語で。​例：Fukuoka Lions Club）</small></label><input type="text" id="fc" class="en" placeholder="Fukuoka Lions Club" value="${esc(S.club)}" autocomplete="off"></div>
+  <label class="f" for="d1">出発日と​帰国日 <small>（入れると、​「旅の​しおり」が​その​日に​合わせて​変わります）</small></label><div class="dates"><input type="date" id="d1" value="${esc(S.d1||"")}"><span>〜</span><input type="date" id="d2" value="${esc(S.d2||"")}"></div>
   <label class="f">文字の​大きさ</label><div class="chips">${[[1,"ふつう"],[1.15,"大きめ"],[1.3,"とても​大きい"]].map(x=>`<button class="chip" data-fs="${x[0]}" aria-pressed="${(S.fs||1)===x[0]}">${x[1]}</button>`).join("")}</div>
   <button class="btn wide" data-act="make">${first?"わたしの​テキストを​つくる":"この​内容で​更新する"}</button>
   ${first?"":installBox()}
@@ -591,7 +676,7 @@ function vText(){
   const loc=dests().map(d=>`<div class="sub">${d.n}のことば</div>${d.l.map(x=>R(x[0],x[1]+"　"+x[2],d.lang)).join("")}<div class="tip">${d.tip}${INFO[d.id]?`<dl class="info">${INFO[d.id].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl>`:""}</div>`).join("");
   const phr=p=>p.map(x=>R(fill(x[0]),fill(x[1]))).join("");
   const chap=(i,c,inner,cnt,open)=>`<details class="ch"${open?" open":""}><summary><span class="no">No.${i}</span><span><b>${c}</b><span class="c">${cnt}</span></span><span class="ar">›</span></summary><div class="body">${inner}</div></details>`;
-  let h=cover()+(S.name.trim()?"":`<div class="tbox"><span class="lead" style="margin:0">お名前​（ローマ字）を​入れると、​ホテルの​予約の​文や​自己紹介に、​あなたの​名前が​入ります。</span><div class="bar"><button class="btn ghost" data-tab="setup">名前を​入れる</button></div></div>`)+`<div class="sec"><h2><span class="kick it">Phrasebook</span>場面別フレーズ</h2><p class="lead">文を​タップすると​大きく​表示されて、​そのまま​相手に​見せられます。​英語が​通じに​くい国では、​現地の​ことばも​ついています。▶で発音、☆で​お気に入りに​入ります。</p>`+`<div class="srch"><input type="search" id="q" placeholder="フレーズを​さが​す​（例：トイレ、​高い、​薬）" autocomplete="off"><button class="chip" data-act="slow" aria-pressed="${!!S.slow}">ゆっくり</button><button class="chip" data-act="kana" aria-pressed="${!!S.kana}">読み方</button></div><div id="qres"></div>`;
+  let h=cover()+(S.name.trim()?"":`<div class="tbox"><span class="lead" style="margin:0">お名前​（ローマ字）を​入れると、​ホテルの​予約の​文や​自己紹介に、​あなたの​名前が​入ります。</span><div class="bar"><button class="btn ghost" data-tab="setup">名前を​入れる</button></div></div>`)+shiori()+`<div class="sec"><h2><span class="kick it">Phrasebook</span>場面別フレーズ</h2><p class="lead">文を​タップすると​大きく​表示されて、​そのまま​相手に​見せられます。​英語が​通じに​くい国では、​現地の​ことばも​ついています。▶で発音、☆で​お気に入りに​入ります。</p>`+`<div class="srch"><input type="search" id="q" placeholder="フレーズを​さが​す​（例：トイレ、​高い、​薬）" autocomplete="off"><button class="chip" data-act="slow" aria-pressed="${!!S.slow}">ゆっくり</button><button class="chip" data-act="kana" aria-pressed="${!!S.kana}">読み方</button></div><div id="qres"></div>`;
   h+=chap(1,BASIC.n,`<div class="sub">英語の基本</div>${phr(BASIC.p)}${loc}`,`${BASIC.p.length}フレーズ＋現地の​ことば`,true);
   const ps=purs(),freeId=(ps.find(p=>p.id==="move")||ps[0]||{}).id;
   ps.forEach((p,k)=>{
@@ -638,8 +723,9 @@ function vFav(){
   ${FAV.length?FAV.map(f=>R(f[0],f[1],f[2])).join(""):`<div class="empty">テキストの​文に​ついている ☆ を​押すと、​ここに​集まります。</div>`}</div>`
 }
 function vIntro(){
-  SAY=[];const [e,j]=intro();
-  $("app").innerHTML=cover()+`<div class="sec"><h2><span class="kick it">About me</span>英語で​自己紹介</h2><p class="lead">「旅の​設定」で​入れた​内容から​自動で​つくっています。</p>
+  SAY=[];const [e,j]=intro();const sw=`<div class="chips" style="justify-content:center;margin:18px 0 0">${[["em","困った​ときカード"],["me","自己紹介"]].map(x=>`<button class="chip" data-iv="${x[0]}" aria-pressed="${IV===x[0]}">${x[1]}</button>`).join("")}</div>`;
+  if(IV==="em"){$("app").innerHTML=cover()+sw+vEm();return}
+  $("app").innerHTML=cover()+sw+`<div class="sec"><h2><span class="kick it">About me</span>英語で​自己紹介</h2><p class="lead">「旅の​設定」で​入れた​内容から​自動で​つくっています。</p>
   <div class="out card"><div class="e en">${esc(e)}</div><div class="j">${esc(j)}</div><div class="bar"><button class="btn" data-act="play">聞く</button><button class="btn ghost" data-act="copy">コピー</button><button class="btn ghost" data-tab="setup">内容を​変える</button></div></div></div>
   <div class="sec"><h2><span class="kick it">About Japan</span>日本を​紹介する​ひと言</h2><p class="lead">聞かれた​ときに、​そのまま​言えるように。</p>
   ${JAPAN.map(x=>`<div class="out"><div class="sub" style="margin-top:0">${x[0]}</div>${R(x[1],x[2])}</div>`).join("")}
@@ -682,12 +768,12 @@ const monOn=()=>!!PAY.mx&&PAY.mx>=today();
 const paid=()=>PAY.ok||monOn()||!!(S.tour&&S.tour.ok&&!S.tour.demo&&S.tour.x>=today());
 function buy(){if(BUY_URL)location.href=BUY_URL;else toast("お支払い​ページは​準備中です")}
 function payBox(t){return `<div class="card pay"><span class="kick it">Full version</span><h3 style="margin:6px 0 0">${t}</h3><div class="pr">${PRICE}</div><p class="lead">買い切り・追加料金なし</p>
-  <ul><li>すべての​場面の​フレーズと​会話</li><li>10の​現地語の​表示と​音声</li><li>自己紹介・​お気に入り・クイズ</li></ul>
+  <ul><li>すべての​場面の​フレーズと​会話</li><li>10の​現地語の​表示と​音声</li><li>旅の​しおり・​困った​ときカード</li><li>自己紹介・​お気に入り・クイズ</li></ul>
   <button class="btn wide" data-act="buy" style="margin-top:6px">購入する</button>
   <p style="margin:10px 0 0;font-size:12px;text-align:center"><a href="legal/" target="_blank" rel="noopener" style="color:var(--mute)">特定商取引法に​基づく​表記</a></p>
   <details style="margin-top:16px"><summary style="cursor:pointer;font-size:14px">購入済みの​方​（コードで​ひらく）</summary><input type="text" autocomplete="off" autocapitalize="characters" placeholder="TABI-XXXXXX" style="margin-top:10px"><button class="btn ghost wide" data-act="ucode" style="margin-top:10px">コードで​ひらく</button></details></div>`}
 function vLock(t){SAY=[];$("app").innerHTML=cover()+`<div class="sec">${payBox(t)}</div>`}
-const LOCKT={fav:"お気に入りは​購入後に​使えます",intro:"英語の​自己紹介は​購入後に​使えます",quiz:"練習クイズは​購入後に​使えます"};
+const LOCKT={fav:"お気に入りは​購入後に​使えます",intro:"困った​ときカードと​自己紹介は​購入後に​使えます",quiz:"練習クイズは​購入後に​使えます"};
 function render(){
   if(tab==="agency"){$("tabs").hidden=true;vAgency();return}
   if(!paid()&&ok()&&LOCKT[tab]){$("tabs").hidden=false;document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));vLock(LOCKT[tab]);return}
@@ -698,9 +784,14 @@ function render(){
   if(!paid()&&has){const d=document.createElement("div");d.className="trial";d.innerHTML=`<span>無料版​（一部の​場面のみ）</span><button data-act="buy">${PRICE}ですべて​ひらく</button>`;$("app").prepend(d)}
 }
 function readForm(){S.name=$("fn").value;S.town=$("ft").value;S.job=$("fj").value;S.club=$("fc")?$("fc").value:S.club}
+document.addEventListener("change",ev=>{const t=ev.target;if(!t||!t.id)return;if(t.id==="d1"||t.id==="d2"){S[t.id]=t.value;STV=null;save();return}if(t.id.startsWith("em-")){em()[t.id.slice(3)]=t.value;save();const c=$("emcards");if(c)c.innerHTML=emCards()}});
 document.addEventListener("input",ev=>{if(ev.target&&ev.target.id==="q")doSearch(ev.target.value)});
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.stg){STV=b.dataset.stg;const y=scrollY;render();scrollTo(0,y);return}
+  if(b.dataset.iv){IV=b.dataset.iv;render();return}
+  if(b.dataset.em){const a=em()[b.dataset.em],v=+b.dataset.v,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);a.sort((x,y)=>x-y);save();b.setAttribute("aria-pressed",i<0);$("emcards").innerHTML=emCards();return}
+  if(b.dataset.embl){const E=em();E.bl=E.bl===b.dataset.embl?"":b.dataset.embl;save();document.querySelectorAll("[data-embl]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.embl===E.bl));$("emcards").innerHTML=emCards();return}
   if(b.dataset.act==="kana"){S.kana=!S.kana;save();const y=scrollY;render();scrollTo(0,y);toast(S.kana?"よく​使う​文に​カタカナの​読み方を​表示します":"読み方を​かくしました");return}
   if(b.dataset.act==="slow"){S.slow=!S.slow;save();b.setAttribute("aria-pressed",S.slow);toast(S.slow?"ゆっくり再生に​しました":"ふつうの​速さにも​どしました");return}
   if(b.dataset.act==="agkey"){agKey($("agk").value);return}
