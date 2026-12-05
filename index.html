@@ -138,6 +138,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 .info{display:grid;grid-template-columns:4.5em 1fr;gap:6px 10px;margin:12px 0 0;font-size:13px;line-height:1.7}.info dt{font-weight:700;color:var(--rose,#b4545a)}.info dd{margin:0}
 .srch{display:flex;gap:8px;align-items:center;margin:4px 0 14px}.srch input{flex:1;min-width:0;font:16px "Zen Kaku Gothic New",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}.srch .chip{flex:none;white-space:nowrap}.qsc{font-size:11px;color:var(--rose,#b4545a);margin-top:10px}
 .kn{display:block;font-size:12px;color:var(--rose,#b4545a);margin-top:2px;letter-spacing:.02em}
+.inst{border-top:1px solid var(--line);padding:12px 0}.inst:last-of-type{border-bottom:1px solid var(--line);margin-bottom:16px}.inst summary{font-weight:700;cursor:pointer}.steps{margin:10px 0 4px;padding-left:1.4em;font-size:15px;line-height:1.9}.steps li{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -553,6 +554,20 @@ function cover(){
   <div class="stamps">${ds.map(d=>`<span class="stamp">${esc(d.en.replace("the ",""))}</span>`).join("")}</div>
   <p>${purs().map(p=>p.n).join(" ／ ")}</p></div>`
 }
+let DIP=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();DIP=e});
+const isApp=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+function installBox(){
+  if(isApp())return `<div class="sec"><h2 style="font-size:19px">ホーム画面から​開いています</h2><p class="lead">機内や​現地で​ネットが​なくても​使えます。</p></div>`;
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),cr=/CriOS/.test(ua),ol=a=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+  const saf=ol(["Safariで​この​ページを​開きます。","画面の​下に​ある<b>共有ボタン</b>（四角から​矢印が​上に​出ている​マーク）を​押します。","出てきた​メニューを​上に​スクロールして、<b>「ホーム画面に​追加」</b>を​選びます。","右上の<b>「追加」</b>を​押します。","ホーム画面に​できた<b>「旅英会話」</b>の​アイコンから​開きます。"]);
+  const chi=ol(["Chromeで​この​ページを​開きます。","アドレスバーの​右に​ある<b>共有ボタン</b>（四角から​矢印が​上に​出ている​マーク）を​押します。","メニューを​下に​スクロールして、<b>「ホーム画面に​追加」</b>を​選びます。","<b>「追加」</b>を​押します。","ホーム画面に​できた<b>「旅英会話」</b>の​アイコンから​開きます。"]);
+  const and=ol(["Chromeで​この​ページを​開きます。","右上の<b>「︙」</b>（点が​3つの​メニュー）を​押します。","<b>「ホーム画面に​追加」</b>または<b>「アプリを​インストール」</b>を​選びます。","<b>「インストール」</b>（または​「追加」）を​押します。","ホーム画面に​できた<b>「旅英会話」</b>の​アイコンから​開きます。"]);
+  const D=(t,b,o)=>`<details class="inst"${o?" open":""}><summary>${t}</summary>${b}</details>`;
+  return `<div class="sec"><h2 style="font-size:19px"><span class="kick it">Add to Home Screen</span>アプリのように​使う</h2>
+  <p class="lead">ホーム画面に​追加すると、​アイコンから​すぐ​開けて、​画面も​広く​使えます。​機内や​現地で​ネットが​なくても​開けます。</p>
+  ${DIP?`<button class="btn wide" data-act="install">ホーム画面に​追加する</button>`:""}
+  ${D("iPhone・iPad（Safari）",saf,ios&&!cr)}${D("iPhone・iPad（Chrome）",chi,ios&&cr)}${D("Android（Chrome）",and,!ios)}
+  <div class="tbox"><b>追加した​あとに​知って​おく​こと</b><span class="lead" style="margin:0">ホーム画面の​アプリは、​ブラウザとは​別に​保存されます。​行き先や​お気に入りは、​アプリでもう​一度​選んでください。</span>${PAY.ok?`<span class="lead" style="margin:0">購入済みの​方は、​アプリの​購入案内に​ある​「購入済みの​方」に​この​コードを​入れると​開きます​：<b>${esc(PAY.code||"お支払い後に​表示された​コード")}</b></span>`:`<span class="lead" style="margin:0">購入する​予定の​方は、​先に​ホーム画面に​追加して、​その​アプリの​中から​購入すると​スムーズです。</span>`}</div></div>`}
 function vSetup(){
   const first=!ok();
   const chip=(grp,id,label,on)=>`<button class="chip" data-chip="${grp}" data-v="${id}" aria-pressed="${on}">${label}</button>`;
@@ -568,7 +583,7 @@ function vSetup(){
   <div id="clubbox"${S.pur.includes("ex")?"":" hidden"}><label class="f" for="fc">所属している​クラブ・団体 <small>（英語で。​例：Fukuoka Lions Club）</small></label><input type="text" id="fc" class="en" placeholder="Fukuoka Lions Club" value="${esc(S.club)}" autocomplete="off"></div>
   <label class="f">文字の​大きさ</label><div class="chips">${[[1,"ふつう"],[1.15,"大きめ"],[1.3,"とても​大きい"]].map(x=>`<button class="chip" data-fs="${x[0]}" aria-pressed="${(S.fs||1)===x[0]}">${x[1]}</button>`).join("")}</div>
   <button class="btn wide" data-act="make">${first?"わたしの​テキストを​つくる":"この​内容で​更新する"}</button>
-  ${first?"":`<div class="sec"><h2 style="font-size:19px">ネットなしで​使うには</h2><p class="lead">ホーム画面に​追加すると、​機内や​現地で​ネットが​なくても​開けます​（公開サイトから​開いた​とき）。iPhoneはSafariの​共有ボタン→「ホーム画面に​追加」、Androidはメニュー→「ホーム画面に​追加」。</p></div>`}
+  ${first?"":installBox()}
   <p class="note">気に​なる​表現や、​追加してほしい​フレーズが​あれば contact@tabikotoba.jp まで​お知らせ​ください。</p></div>`
 }
 function vText(){
@@ -659,10 +674,10 @@ const BUY_URL="https://buy.stripe.com/8x27sM2DK5kxaZUdsz4gg00";const PRICE="980�
 function fnv(t){let h=0x811c9dc5;for(const b of new TextEncoder().encode(t)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")}
 let PAY={t0:0,ok:false};try{PAY=Object.assign(PAY,JSON.parse(localStorage.getItem("tabi_pay")||"{}"))}catch(e){}
 const savePay=()=>{try{localStorage.setItem("tabi_pay",JSON.stringify(PAY))}catch(e){}};
-function tryCode(c){c=String(c||"").trim().toUpperCase().replace(/\s/g,"");if(c&&fnv(c)===UH){PAY.ok=true;savePay();return true}return false}
+function tryCode(c){c=String(c||"").trim().toUpperCase().replace(/\s/g,"");if(c&&fnv(c)===UH){PAY.ok=true;PAY.code=c;savePay();return true}return false}
 (function(){try{const u=new URL(location.href),m=u.searchParams.get("m");if(!m)return;u.searchParams.delete("m");history.replaceState(null,"",u.pathname+u.search+u.hash);
   setTimeout(()=>licCheck(m).then(L=>{if(!L||!L.mon){toast("お試しリンクを​確認できませんでした");return}if(L.x<today()){toast("この​お試しリンクは​期限が​切れています");return}PAY.mx=L.x;savePay();render();toast("モニター体験を​はじめました")}),0)}catch(e){}})();
-(function(){try{const u=new URL(location.href),k=u.searchParams.get("k");if(k){if(tryCode(k))setTimeout(()=>{const d=document.createElement("div");d.className="trial";d.style.cssText="flex-direction:column;align-items:flex-start;margin:12px 0";d.innerHTML=`<b>ご購入​ありがとう​ございます</b><span>機種変更や​別の​ブラウザで​使う​ときは、​この​コードで​ひらけます​：<b>${esc(k.toUpperCase())}</b></span><span>スクリーンショットで​保存してください。</span>`;$("app").prepend(d)},300);u.searchParams.delete("k");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}})();
+(function(){try{const u=new URL(location.href),k=u.searchParams.get("k");if(k){if(tryCode(k))setTimeout(()=>{const d=document.createElement("div");d.className="trial";d.style.cssText="flex-direction:column;align-items:flex-start;margin:12px 0";d.innerHTML=`<b>ご購入​ありがとう​ございます</b><span>機種変更や​別の​ブラウザで​使う​ときは、​この​コードで​ひらけます​：<b>${esc(k.toUpperCase())}</b></span><span>スクリーンショットで​保存してください。​ホーム画面に​追加した​アプリで​使う​ときも、​この​コードを​入れます​（手順は​「旅の​設定」に​あります）。</span>`;$("app").prepend(d)},300);u.searchParams.delete("k");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}})();
 const monOn=()=>!!PAY.mx&&PAY.mx>=today();
 const paid=()=>PAY.ok||monOn()||!!(S.tour&&S.tour.ok&&!S.tour.demo&&S.tour.x>=today());
 function buy(){if(BUY_URL)location.href=BUY_URL;else toast("お支払い​ページは​準備中です")}
@@ -689,6 +704,7 @@ document.addEventListener("click",ev=>{
   if(b.dataset.act==="kana"){S.kana=!S.kana;save();const y=scrollY;render();scrollTo(0,y);toast(S.kana?"よく​使う​文に​カタカナの​読み方を​表示します":"読み方を​かくしました");return}
   if(b.dataset.act==="slow"){S.slow=!S.slow;save();b.setAttribute("aria-pressed",S.slow);toast(S.slow?"ゆっくり再生に​しました":"ふつうの​速さにも​どしました");return}
   if(b.dataset.act==="agkey"){agKey($("agk").value);return}
+  if(b.dataset.act==="install"){if(DIP){DIP.prompt();DIP=null}return}
   if(b.dataset.act==="buy"){buy();return}
   if(b.dataset.act==="ucode"){if(tryCode(b.parentElement.querySelector("input").value)){toast("ご購入​ありがとう​ございます");tab="text";render();scrollTo(0,0)}else toast("コードが​ちがうようです");return}
   if(b.dataset.tab){if(tab==="setup"&&$("fn"))readForm(),save();tab=b.dataset.tab;if(tab==="quiz")Q=null;render();scrollTo(0,0);return}
